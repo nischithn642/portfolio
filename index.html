@@ -1,599 +1,506 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Nischith Portfolio website</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="description" content="Nischith N. — VLSI Engineering student at NMIT Bengaluru. Hardware accelerator design, UVM verification, Graphic Designer, and Entrepreneurship enthusiast."/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-tailwind.config = {
-    darkMode: "class",
-    theme: {
-        extend: {
-            colors: {
-                accent: "#FF6B00",
-                "accent-2": "#00F0FF",
-                "accent-3": "#FF00E5",
-                "surface-0": "#050505",
-                "surface-1": "#0a0a0a",
-                "surface-2": "#111111",
-                "text-primary": "#E8E8E8",
-                "text-secondary": "#888888",
-                "text-dim": "#333333",
-            },
-            fontFamily: {
-                headline: ["Syncopate", "sans-serif"],
-                body: ["Manrope", "sans-serif"],
-                mono: ["JetBrains Mono", "monospace"],
-                grotesk: ["Space Grotesk", "sans-serif"],
-            },
-        },
-    }
-};
-</script>
-<link rel="stylesheet" href="style.css"/>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Nischith N — Founder's Office, Design &amp; Systems</title>
+<meta name="description" content="Nischith N — Founder's Office at RevSpot.ai. I build the reporting, creative and campaign systems that turn scattered data into decisions. Vice President, Enigma E-Cell. Designer. VLSI engineer." />
+<meta name="author" content="Nischith N" />
+<meta name="theme-color" content="#08080A" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Nischith N — Founder's Office, Design &amp; Systems" />
+<meta property="og:description" content="I work where business decisions, brand and engineering meet. Currently building reporting and growth systems at RevSpot.ai." />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
 
-<!-- ═══════════════════════════════════════════
-     CRT / GLITCH OVERLAY SYSTEM
-═══════════════════════════════════════════ -->
-<div class="crt-overlay">
-    <div class="scanlines"></div>
-    <div class="crt-flicker"></div>
-    <div class="vignette"></div>
+<!-- ══ PRELOADER ══ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <div class="loader__name"><span>Nischith N</span></div>
+    <div class="loader__meta">
+      <span class="mono">Founder&rsquo;s Office · Design · Systems</span>
+      <span class="mono loader__num" id="loader-num">00</span>
+    </div>
+    <div class="loader__bar"><i id="loader-fill"></i></div>
+  </div>
 </div>
 
-<!-- ═══════════════════════════════════════════
-     CUSTOM CURSOR WITH TRAIL
-═══════════════════════════════════════════ -->
-<div class="cursor-main" id="cursor-main"></div>
-<div class="cursor-trail" id="cursor-trail"></div>
+<!-- ══ WEBGL FIELD ══ -->
+<canvas id="field" class="field" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
 
-<!-- ═══════════════════════════════════════════
-     NAVIGATION — MINIMAL GLITCH
-═══════════════════════════════════════════ -->
-<nav class="main-nav" id="main-nav">
-    <a href="#hero" class="nav-brand glitch-text" data-text="[N.]">[N.]</a>
-    <div class="nav-items">
-        <a href="#work" class="nav-item"><span class="nav-num">01</span>WORK</a>
-        <a href="#story" class="nav-item"><span class="nav-num">02</span>STORY</a>
-        <a href="Resume-Nischith N.pdf" target="_blank" class="nav-item"><span class="nav-num">03</span>RESUME</a>
-        <a href="#connect" class="nav-item"><span class="nav-num">04</span>CONNECT</a>
-    </div>
-    <button id="theme-toggle" class="nav-theme" aria-label="Toggle theme">◐</button>
-</nav>
+<!-- ══ CURSOR ══ -->
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label" id="cursor-label"></span></div>
 
-<!-- ═══════════════════════════════════════════
-     HERO — FULLSCREEN TERMINAL / GLITCH
-═══════════════════════════════════════════ -->
-<section id="hero" class="hero">
-    <!-- Particle circuit network canvas -->
-    <canvas id="hero-particles" class="hero-particles"></canvas>
+<a href="#main" class="skip">Skip to content</a>
 
-    <!-- Grid overlay -->
-    <div class="hero-grid-overlay"></div>
+<!-- ══ NAV ══ -->
+<header class="nav" id="nav">
+  <a href="#hero" class="nav__mark" data-magnetic aria-label="Home">
+    <span class="nav__glyph">N</span>
+    <span class="nav__markname" data-navname>Nischith N</span>
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#impact" class="nav__link" data-magnetic><span>Impact</span></a>
+    <a href="#work" class="nav__link" data-magnetic><span>Work</span></a>
+    <a href="#design" class="nav__link" data-magnetic><span>Design</span></a>
+    <a href="#toolkit" class="nav__link" data-magnetic><span>Stack</span></a>
+    <a href="#contact" class="nav__link" data-magnetic><span>Contact</span></a>
+  </nav>
+  <div class="nav__end">
+    <button class="theme" id="theme" aria-label="Switch colour theme" data-magnetic>
+      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg>
+    </button>
+    <a href="Nischith-N-Resume.pdf" target="_blank" rel="noopener" class="btn btn--sm" data-magnetic><span>Resume</span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i></button>
+  </div>
+</header>
 
-    <!-- Main content -->
-    <div class="hero-content">
-        <div class="hero-meta">
-            <span class="meta-line"></span>
-            <span class="meta-text" id="typewriter"></span>
-            <span class="meta-cursor">_</span>
-        </div>
-
-        <h1 class="hero-title">
-            <span class="title-row">
-                <span class="glitch-char" data-char="N">N</span>
-                <span class="glitch-char" data-char="I">I</span>
-                <span class="glitch-char" data-char="S">S</span>
-                <span class="glitch-char" data-char="C">C</span>
-                <span class="glitch-char" data-char="H">H</span>
-                <span class="glitch-char" data-char="I">I</span>
-                <span class="glitch-char" data-char="T">T</span>
-                <span class="glitch-char" data-char="H">H</span>
-            </span>
-            <span class="title-row title-accent">
-                <span class="glitch-char" data-char="N">N</span>
-                <span class="glitch-char" data-char=".">.</span>
-            </span>
-        </h1>
-
-        <div class="hero-sub" id="hero-sub">
-            <p class="sub-line">Curious Explorer</p>
-        </div>
-
-        <div class="hero-actions">
-            <a href="Resume-Nischith N.pdf" target="_blank" class="btn-glitch">
-                <span class="btn-text" data-text="DOWNLOAD_RESUME">DOWNLOAD_RESUME</span>
-            </a>
-            <a href="#work" class="btn-ghost">
-                <span class="btn-text">EXPLORE_WORK</span>
-                <span class="btn-arrow">→</span>
-            </a>
-        </div>
-    </div>
-
-    <!-- Side decorations -->
-    <div class="side-deco side-left">
-        <div class="deco-line"></div>
-        <span class="deco-text">SCROLL</span>
-        <div class="deco-line"></div>
-    </div>
-    <div class="side-deco side-right">
-        <span class="deco-coords" id="coords">00.00°N 00.00°E</span>
-    </div>
-
-    <!-- Bottom data strip -->
-    <div class="data-strip">
-        <div class="data-item">
-            <span class="data-label">STATUS</span>
-            <span class="data-value blink">AVAILABLE_FOR_HIRE</span>
-        </div>
-        <div class="data-item">
-            <span class="data-label">LOCATION</span>
-            <span class="data-value">BENGALURU, IN</span>
-        </div>
-        <div class="data-item">
-            <span class="data-label">SPECS</span>
-            <span class="data-value">VLSI × UI/UX × Growth</span>
-        </div>
-        <div class="data-item">
-            <span class="data-label">YEAR</span>
-            <span class="data-value" id="year">2025</span>
-        </div>
-    </div>
-</section>
-
-<!-- ═══════════════════════════════════════════
-     MARQUEE — DISTORTED
-═══════════════════════════════════════════ -->
-<div class="distort-marquee">
-    <div class="marquee-track" id="marquee-track">
-        <div class="marquee-content">
-            <span class="mq-item">RTL DESIGN</span>
-            <span class="mq-sep">◆</span>
-            <span class="mq-item">SYSTEMVERILOG</span>
-            <span class="mq-sep">◆</span>
-            <span class="mq-item">UVM VERIFICATION</span>
-            <span class="mq-sep">◆</span>
-            <span class="mq-item">FPGA DEVELOPMENT</span>
-            <span class="mq-sep">◆</span>
-            <span class="mq-item">SHA-256 HARDWARE</span>
-            <span class="mq-sep">◆</span>
-            <span class="mq-item">AHB-LITE PROTOCOL</span>
-            <span class="mq-sep">◆</span>
-            <span class="mq-item">EMBEDDED SYSTEMS</span>
-            <span class="mq-sep">◆</span>
-            <span class="mq-item">PYTHON</span>
-            <span class="mq-sep">◆</span>
-            <span class="mq-item">FIGMA & UI DESIGN</span>
-            <span class="mq-sep">◆</span>
-            <span class="mq-item">GROWTH STRATEGY</span>
-            <span class="mq-sep">◆</span>
-            <span class="mq-item">EVENT MANAGEMENT</span>
-            <span class="mq-sep">◆</span>
-        </div>
-        <div class="marquee-content" aria-hidden="true">
-            <span class="mq-item">RTL DESIGN</span>
-            <span class="mq-sep">◆</span>
-            <span class="mq-item">SYSTEMVERILOG</span>
-            <span class="mq-sep">◆</span>
-            <span class="mq-item">UVM VERIFICATION</span>
-            <span class="mq-sep">◆</span>
-            <span class="mq-item">FPGA DEVELOPMENT</span>
-            <span class="mq-sep">◆</span>
-            <span class="mq-item">SHA-256 HARDWARE</span>
-            <span class="mq-sep">◆</span>
-            <span class="mq-item">AHB-LITE PROTOCOL</span>
-            <span class="mq-sep">◆</span>
-            <span class="mq-item">EMBEDDED SYSTEMS</span>
-            <span class="mq-sep">◆</span>
-            <span class="mq-item">PYTHON</span>
-            <span class="mq-sep">◆</span>
-            <span class="mq-item">FIGMA & UI DESIGN</span>
-            <span class="mq-sep">◆</span>
-            <span class="mq-item">GROWTH STRATEGY</span>
-            <span class="mq-sep">◆</span>
-            <span class="mq-item">EVENT MANAGEMENT</span>
-            <span class="mq-sep">◆</span>
-        </div>
-    </div>
+<!-- ══ MOBILE MENU ══ -->
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <a href="#impact"      style="--d:0"><em>01</em> Impact</a>
+    <a href="#experience"  style="--d:1"><em>02</em> Experience</a>
+    <a href="#work"        style="--d:2"><em>03</em> Work</a>
+    <a href="#design"      style="--d:3"><em>04</em> Design</a>
+    <a href="#toolkit"     style="--d:4"><em>05</em> Stack</a>
+    <a href="#contact"     style="--d:5"><em>06</em> Contact</a>
+  </nav>
+  <div class="menu__foot">
+    <a class="mono ul" href="mailto:nischithn642@gmail.com">Email</a>
+    <a class="mono ul" href="https://www.linkedin.com/in/nischith-n" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="mono ul" href="https://github.com/nischithn642" target="_blank" rel="noopener">GitHub</a>
+    <a class="mono ul" href="Nischith-N-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  </div>
 </div>
 
-<!-- ═══════════════════════════════════════════
-     PROJECTS — HOLOGRAPHIC CARDS
-═══════════════════════════════════════════ -->
-<section id="work" class="work-section">
-    <div class="section-edge edge-top"></div>
+<main id="main">
 
-    <div class="work-header">
-        <span class="section-num">01</span>
-        <h2 class="section-title-glitch" data-text="SELECTED_WORK">SELECTED_WORK</h2>
-        <p class="section-desc">Hardware accelerators, verified RTL architectures, and embedded systems built from first principles.</p>
+<!-- ══ 00 · HERO ══ -->
+<section class="hero" id="hero" data-field="hero">
+  <div class="hero__rules" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+  <div class="hero__top">
+    <span class="mono tag" data-reveal>Portfolio — 2026</span>
+    <span class="mono tag tag--live" data-reveal><i class="dot"></i>Open to 2027 roles</span>
+  </div>
+
+  <div class="hero__mast">
+    <h1 class="hero__title" id="nameplate" aria-label="Nischith N.">
+      <span class="nm" data-nm>Nischith N.</span>
+    </h1>
+    <p class="hero__role mono" data-reveal>
+      Founder&rsquo;s office <i>&middot;</i> RevSpot.ai <i>&middot;</i> Bengaluru
+    </p>
+  </div>
+
+  <div class="hero__foot">
+    <p class="hero__bio" data-reveal>
+      I work where <strong>business decisions, brand and engineering</strong> meet —
+      building reporting and growth systems inside the founder&rsquo;s office at
+      <a href="https://revspot.ai" target="_blank" rel="noopener" class="ul">RevSpot.ai</a>,
+      and leading a 75-person entrepreneurship cell at NMIT.
+    </p>
+    <div class="hero__cta" data-reveal>
+      <a href="#work" class="btn btn--fill" data-magnetic><span>See the work</span><i class="btn__arw">↓</i></a>
+      <a href="mailto:nischithn642@gmail.com" class="btn" data-magnetic><span>Get in touch</span></a>
     </div>
+  </div>
 
-    <div class="projects-list">
-        <!-- Project 1 -->
-        <article class="project-holo" data-project="1">
-            <div class="holo-bg"></div>
-            <div class="holo-content">
-                <div class="holo-meta">
-                    <span class="holo-num">01</span>
-                    <div class="holo-tags">
-                        <span class="holo-tag">SystemVerilog</span>
-                        <span class="holo-tag">FPGA</span>
-                        <span class="holo-tag">SHA-256</span>
-                    </div>
-                </div>
-                <h3 class="holo-title">Bitcoin Mining Accelerator</h3>
-                <p class="holo-desc">Modular hardware accelerator implementing the SHA-256d algorithm on FPGA — decomposed into 7 integrated modules. Pipelined dual SHA-256 engine with parallel processing cores, validated through full functional verification.</p>
-                <a href="Projects/bitcoin acceleraor.pdf" target="_blank" class="holo-link">
-                    <span>VIEW_PROJECT</span>
-                    <span class="holo-arrow">↗</span>
-                </a>
-            </div>
-            <div class="holo-glitch-bar"></div>
-        </article>
-
-        <!-- Project 2 -->
-        <article class="project-holo" data-project="2">
-            <div class="holo-bg"></div>
-            <div class="holo-content">
-                <div class="holo-meta">
-                    <span class="holo-num">02</span>
-                    <div class="holo-tags">
-                        <span class="holo-tag">Verilog</span>
-                        <span class="holo-tag">UVM</span>
-                        <span class="holo-tag">AHB-Lite</span>
-                    </div>
-                </div>
-                <h3 class="holo-title">2-Channel DMA Controller</h3>
-                <p class="holo-desc">Dual-channel DMA with AHB-Lite bus interface. Built a UVM environment with RAL-based config and constrained-random test generation — <strong>100% scoreboard pass rate</strong>, 0 errors in 4-word burst transfers at 545 ns.</p>
-                <a href="Projects/UVM (1).pdf" target="_blank" class="holo-link">
-                    <span>VIEW_PROJECT</span>
-                    <span class="holo-arrow">↗</span>
-                </a>
-            </div>
-            <div class="holo-glitch-bar"></div>
-        </article>
-
-        <!-- Project 3 -->
-        <article class="project-holo" data-project="3">
-            <div class="holo-bg"></div>
-            <div class="holo-content">
-                <div class="holo-meta">
-                    <span class="holo-num">03</span>
-                    <div class="holo-tags">
-                        <span class="holo-tag">ESP32</span>
-                        <span class="holo-tag">Embedded C</span>
-                        <span class="holo-tag">IoT</span>
-                    </div>
-                </div>
-                <h3 class="holo-title">Rain-Sensing Wiper</h3>
-                <p class="holo-desc">Automated wiper system using ESP32 and a rain sensor — 4 operational states, servo-based wiper control logic with live serial diagnostics. Achieved a <strong>250 ms response cycle</strong> under maximum load conditions.</p>
-                <a href="Projects/embedded_system_project (1).pdf" target="_blank" class="holo-link">
-                    <span>VIEW_PROJECT</span>
-                    <span class="holo-arrow">↗</span>
-                </a>
-            </div>
-            <div class="holo-glitch-bar"></div>
-        </article>
-
-        <!-- Project 4 -->
-        <article class="project-holo" data-project="4">
-            <div class="holo-bg"></div>
-            <div class="holo-content">
-                <div class="holo-meta">
-                    <span class="holo-num">04</span>
-                    <div class="holo-tags">
-                        <span class="holo-tag">SystemVerilog</span>
-                        <span class="holo-tag">RTL Design</span>
-                        <span class="holo-tag">Neural Nets</span>
-                    </div>
-                </div>
-                <h3 class="holo-title">NueroRTL</h3>
-                <p class="holo-desc">Hardware implementation of Neural Networks using RTL. Architected for fast inference, exploring low power and latency constraints using SystemVerilog.</p>
-                <a href="https://github.com/nischithn642/NueroRTL.git" target="_blank" class="holo-link">
-                    <span>VIEW_PROJECT</span>
-                    <span class="holo-arrow">↗</span>
-                </a>
-            </div>
-            <div class="holo-glitch-bar"></div>
-        </article>
-    </div>
-
-    <div class="section-edge edge-bottom"></div>
+  <div class="hero__scroll mono" aria-hidden="true"><i></i>Scroll</div>
 </section>
 
-<!-- ═══════════════════════════════════════════
-     DESIGN PORTFOLIO — SCATTER GRID
-═══════════════════════════════════════════ -->
-<section class="design-section" id="design">
-    <div class="design-header">
-        <span class="section-num">02</span>
-        <h2 class="section-title-glitch" data-text="CREATIVE_WORK">CREATIVE_WORK</h2>
-        <p class="section-desc">Branding, event marketing collateral, and pitch deck design.</p>
-    </div>
+<!-- ══ MARQUEE ══ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track" id="marquee-track">
+    <span>Founder&rsquo;s Office</span><i>◆</i><span>Growth &amp; Performance Marketing</span><i>◆</i><span>Reporting Automation</span><i>◆</i><span>Brand &amp; Product Design</span><i>◆</i><span>Entrepreneurship</span><i>◆</i><span>Digital Systems</span><i>◆</i>
+  </div>
+</div>
 
-    <div class="design-scatter">
-        <div class="scatter-row" data-scatter="posts">
-            <div class="scatter-backdrop"></div>
-            <div class="scatter-content">
-                <span class="scatter-label">01</span>
-                <h3 class="scatter-title">POSTS & BANNERS</h3>
-                <span class="scatter-count">11 items</span>
-            </div>
-            <div class="scatter-images">
-                <img loading="lazy" src="design portfolio/posts and banners/ANaadyanta(port).jpg" class="scatter-img" alt="">
-                <img loading="lazy" src="design portfolio/posts and banners/Enigma Ideathon Banner(PORT).jpg" class="scatter-img" alt="">
-                <img loading="lazy" src="design portfolio/posts and banners/vortex logo green.jpg" class="scatter-img" alt="">
-                <img loading="lazy" src="design portfolio/posts and banners/IDEATHON POST(PORT).jpg" class="scatter-img" alt="">
-                <img loading="lazy" src="design portfolio/posts and banners/goat1(PORT).jpg" class="scatter-img" alt="">
-                <img loading="lazy" src="design portfolio/posts and banners/Frame 101.jpg" class="scatter-img" alt="">
-                <img loading="lazy" src="design portfolio/posts and banners/Frame 93.jpg" class="scatter-img" alt="">
-                <img loading="lazy" src="design portfolio/posts and banners/Instagram post - 1.jpg" class="scatter-img" alt="">
-                <img loading="lazy" src="design portfolio/posts and banners/Instagram post - 2.jpg" class="scatter-img" alt="">
-                <img loading="lazy" src="design portfolio/posts and banners/Instagram post - 3.jpg" class="scatter-img" alt="">
-                <img loading="lazy" src="design portfolio/posts and banners/Instagram post - 4.jpg" class="scatter-img" alt="">
-            </div>
-        </div>
-
-        <div class="scatter-row" data-scatter="yc">
-            <div class="scatter-backdrop"></div>
-            <div class="scatter-content">
-                <span class="scatter-label">02</span>
-                <h3 class="scatter-title">YC POSTS</h3>
-                <span class="scatter-count">5 items</span>
-            </div>
-            <div class="scatter-images">
-                <img loading="lazy" src="design portfolio/YC post/1.jpg" class="scatter-img" alt="">
-                <img loading="lazy" src="design portfolio/YC post/2.jpg" class="scatter-img" alt="">
-                <img loading="lazy" src="design portfolio/YC post/3.jpg" class="scatter-img" alt="">
-                <img loading="lazy" src="design portfolio/YC post/4.jpg" class="scatter-img" alt="">
-                <img loading="lazy" src="design portfolio/YC post/5.jpg" class="scatter-img" alt="">
-            </div>
-        </div>
-
-        <div class="scatter-row" data-scatter="hoti">
-            <div class="scatter-backdrop"></div>
-            <div class="scatter-content">
-                <span class="scatter-label">03</span>
-                <h3 class="scatter-title">HORI WEBSITE</h3>
-                <span class="scatter-count">5 items</span>
-            </div>
-            <div class="scatter-images">
-                <img loading="lazy" src="design portfolio/hoti website design for client/MacBook Pro 16_ - 11.png" class="scatter-img" alt="">
-                <img loading="lazy" src="design portfolio/hoti website design for client/MacBook Pro 16_ - 4.png" class="scatter-img" alt="">
-                <img loading="lazy" src="design portfolio/hoti website design for client/MacBook Pro 16_ - 7.png" class="scatter-img" alt="">
-                <img loading="lazy" src="design portfolio/hoti website design for client/MacBook Pro 16_ - 8.png" class="scatter-img" alt="">
-                <img loading="lazy" src="design portfolio/hoti website design for client/MacBook Pro 16_ - 9.png" class="scatter-img" alt="">
-            </div>
-        </div>
-    </div>
-
-    <!-- Pitch Decks -->
-    <div class="pitch-section">
-        <h3 class="pitch-header">PITCH_DECKS & PRESENTATIONS</h3>
-        <div class="pitch-list">
-            <a href="design portfolio/event ppts/FARM SETU (1).pdf" target="_blank" class="pitch-item">
-                <span class="pitch-index">01</span>
-                <span class="pitch-name">FARM SETU</span>
-                <span class="pitch-type">Pitch Deck</span>
-                <span class="pitch-arrow">↗</span>
-            </a>
-            <a href="design portfolio/event ppts/Invaso-Futureprenuers.pdf.pdf" target="_blank" class="pitch-item">
-                <span class="pitch-index">02</span>
-                <span class="pitch-name">Invaso - Futurepreneurs</span>
-                <span class="pitch-type">Event Presentation</span>
-                <span class="pitch-arrow">↗</span>
-            </a>
-            <a href="design portfolio/event ppts/What is Innovation.pdf" target="_blank" class="pitch-item">
-                <span class="pitch-index">03</span>
-                <span class="pitch-name">What is Innovation</span>
-                <span class="pitch-type">Keynote</span>
-                <span class="pitch-arrow">↗</span>
-            </a>
-            <a href="design portfolio/event ppts/iith ppt.pdf" target="_blank" class="pitch-item">
-                <span class="pitch-index">04</span>
-                <span class="pitch-name">IIT Hyderabad</span>
-                <span class="pitch-type">Boardroom Pitch</span>
-                <span class="pitch-arrow">↗</span>
-            </a>
-        </div>
-    </div>
+<!-- ══ 01 · STATEMENT ══ -->
+<section class="statement" id="about" data-field="quiet">
+  <div class="wrap">
+    <span class="mono idx" data-reveal>01 — What I actually do</span>
+    <p class="statement__body" data-words>
+      Most teams don&rsquo;t lack data. They lack the layer that turns it into a decision.
+      I build that layer — the dashboards, the creative pipelines, the campaign loops,
+      the operating rhythm — then I make it look like something worth trusting.
+    </p>
+  </div>
 </section>
 
-<!-- ═══════════════════════════════════════════
-     ABOUT — TERMINAL STYLE
-═══════════════════════════════════════════ -->
-<section id="story" class="story-section">
-    <div class="story-header">
-        <span class="section-num">03</span>
-        <h2 class="section-title-glitch" data-text="THE_STORY">THE_STORY</h2>
-    </div>
+<!-- ══ 02 · IMPACT ══ -->
+<section class="impact" id="impact" data-field="quiet">
+  <div class="wrap">
+    <header class="shead" data-reveal>
+      <span class="mono idx">02 — Scale I&rsquo;ve operated at</span>
+      <h2 class="shead__t">Numbers I&rsquo;m<br /><em>accountable</em> for.</h2>
+    </header>
 
-    <div class="terminal-window">
-        <div class="terminal-bar">
-            <div class="terminal-dots">
-                <span></span><span></span><span></span>
-            </div>
-            <span class="terminal-title">
-                <span class="term-user">nischith</span><span class="term-at">@</span><span class="term-host">nmit-vlsi</span><span class="term-path">:~</span>
-            </span>
-        </div>
-        <div class="terminal-body" id="terminal-body">
-
-            <!-- neofetch-style boot line -->
-            <div class="term-line">
-                <span class="term-ps1">
-                    <span class="term-user-ps1">nischith</span><span class="term-at-ps1">@</span><span class="term-host-ps1">nmit-vlsi</span><span class="term-sep-ps1">:</span><span class="term-path-ps1">~</span><span class="term-dollar">$</span>
-                </span>
-                <span class="term-cmd">neofetch --off</span>
-            </div>
-            <div class="term-output">
-                <p><span class="term-info">OS:</span>       <span class="term-dim">Ubuntu 24.04 LTS (Nischith Edition)</span></p>
-                <p><span class="term-info">Host:</span>     NMIT Bengaluru — B.E. Electronics, VLSI Track</p>
-                <p><span class="term-info">CGPA:</span>     <span class="term-highlight">8.76</span> / 10.0 &nbsp;<span class="term-dim">(2023–2027)</span></p>
-                <p><span class="term-info">Status:</span>   <span class="term-success blink">● AVAILABLE_FOR_HIRE</span></p>
-            </div>
-
-            <div class="term-divider"></div>
-
-            <!-- whoami -->
-            <div class="term-line">
-                <span class="term-ps1">
-                    <span class="term-user-ps1">nischith</span><span class="term-at-ps1">@</span><span class="term-host-ps1">nmit-vlsi</span><span class="term-sep-ps1">:</span><span class="term-path-ps1">~</span><span class="term-dollar">$</span>
-                </span>
-                <span class="term-cmd">whoami</span>
-            </div>
-            <div class="term-output">
-                <p>VLSI Engineer × Design Lead × Entrepreneur</p>
-                <p>Nitte Meenakshi Institute of Technology, Bengaluru</p>
-            </div>
-
-            <!-- leadership -->
-            <div class="term-line">
-                <span class="term-ps1">
-                    <span class="term-user-ps1">nischith</span><span class="term-at-ps1">@</span><span class="term-host-ps1">nmit-vlsi</span><span class="term-sep-ps1">:</span><span class="term-path-ps1">~</span><span class="term-dollar">$</span>
-                </span>
-                <span class="term-cmd">cat leadership.txt</span>
-            </div>
-            <div class="term-output">
-                <p><span class="term-badge term-badge-gold">VP</span> <span class="term-highlight">Vice President</span> — Enigma E-Cell, NMIT <span class="term-dim">(2025–Present)</span></p>
-                <p>&nbsp;&nbsp;└─ Led <span class="term-highlight">75+ member team</span> • Organized Enfinity 2025 with <span class="term-highlight">1000+ attendees</span></p>
-                <p>&nbsp;&nbsp;└─ Hosted <span class="term-highlight">Ideathon 7.0</span> — 100+ participants, 27 startup ideas</p>
-                <p><span class="term-badge term-badge-blue">DL</span> <span class="term-highlight">Design Lead</span> — Vortex VLSI Club, NMIT <span class="term-dim">(Jun 2025–Mar 2026)</span></p>
-                <p>&nbsp;&nbsp;└─ Directed branding & UI/UX • <span class="term-highlight">Scaled club engagement by 40%</span></p>
-                <p>&nbsp;&nbsp;└─ Designed high-impact tech assets • <span class="term-highlight">Led a 5-member creative team</span></p>
-            </div>
-
-            <!-- skills -->
-            <div class="term-line">
-                <span class="term-ps1">
-                    <span class="term-user-ps1">nischith</span><span class="term-at-ps1">@</span><span class="term-host-ps1">nmit-vlsi</span><span class="term-sep-ps1">:</span><span class="term-path-ps1">~</span><span class="term-dollar">$</span>
-                </span>
-                <span class="term-cmd">ls -la skills/</span>
-            </div>
-            <div class="term-output">
-                <div class="term-skills">
-                    <span class="term-skill">Verilog_HDL</span>
-                    <span class="term-skill">SystemVerilog</span>
-                    <span class="term-skill">UVM</span>
-                    <span class="term-skill">C/C++</span>
-                    <span class="term-skill">Python</span>
-                    <span class="term-skill">Embedded_C</span>
-                    <span class="term-skill">Cadence</span>
-                    <span class="term-skill">Vivado</span>
-                    <span class="term-skill">LTSpice</span>
-                    <span class="term-skill">Figma</span>
-                    <span class="term-skill">SolidWorks</span>
-                    <span class="term-skill">Canva</span>
-                    <span class="term-skill">Adobe_Illustrator</span>
-                </div>
-            </div>
-
-            <!-- achievements -->
-            <div class="term-line">
-                <span class="term-ps1">
-                    <span class="term-user-ps1">nischith</span><span class="term-at-ps1">@</span><span class="term-host-ps1">nmit-vlsi</span><span class="term-sep-ps1">:</span><span class="term-path-ps1">~</span><span class="term-dollar">$</span>
-                </span>
-                <span class="term-cmd">cat achievements.log | grep -i "WIN\|TOP"</span>
-            </div>
-            <div class="term-output">
-                <p>[2026] <span class="term-badge term-badge-gold">🏆 WIN</span> <a href="mockstock.jpg" target="_blank" class="term-achievement hover-link">Mockstock Winner</a> — TechSolstice '26, MIT Bangalore</p>
-                <p>[2025] <span class="term-badge term-badge-blue">🚀 WIN</span> <a href="iith boardroom.jpg" target="_blank" class="term-achievement hover-link">Emerge '25 Boardroom Winner</a> — IIT Hyderabad</p>
-                <p>[2024] <span class="term-badge term-badge-green">🌟 TOP</span> <a href="startup mahakhumbh.jpg" target="_blank" class="term-achievement hover-link">Startup Mahakumbh Top 20</a> — India's largest startup event</p>
-            </div>
-
-            <!-- education -->
-            <div class="term-line">
-                <span class="term-ps1">
-                    <span class="term-user-ps1">nischith</span><span class="term-at-ps1">@</span><span class="term-host-ps1">nmit-vlsi</span><span class="term-sep-ps1">:</span><span class="term-path-ps1">~</span><span class="term-dollar">$</span>
-                </span>
-                <span class="term-cmd">cat education.md</span>
-            </div>
-            <div class="term-output">
-                <p><span class="term-info">#</span> Nitte Meenakshi Institute of Technology</p>
-                <p>&nbsp;&nbsp;B.E. Electronics — VLSI Design &amp; Technology | CGPA: <span class="term-highlight">8.76</span></p>
-                <p><span class="term-info">#</span> Base PU College, Bengaluru | <span class="term-highlight-b">94.75%</span></p>
-                <p><span class="term-info">#</span> Sindhi High School, Bengaluru | <span class="term-highlight-b">91.20%</span></p>
-            </div>
-
-            <!-- certifications -->
-            <div class="term-line">
-                <span class="term-ps1">
-                    <span class="term-user-ps1">nischith</span><span class="term-at-ps1">@</span><span class="term-host-ps1">nmit-vlsi</span><span class="term-sep-ps1">:</span><span class="term-path-ps1">~</span><span class="term-dollar">$</span>
-                </span>
-                <span class="term-cmd">ls certifications/ --color=auto</span>
-            </div>
-            <div class="term-output">
-                <p><span class="term-success">Pro_Python_Bootcamp</span><span class="term-dim">—Udemy.pdf</span></p>
-                <p><span class="term-success">FPGA_Certificate</span><span class="term-dim">—TOR_VERGATA.pdf</span></p>
-                <p><span class="term-success">Discovering_Entrepreneurship</span><span class="term-dim">—Cisco.pdf</span></p>
-                <p><span class="term-success">Industry_4.0_and_3D_Printing</span><span class="term-dim">.pdf</span></p>
-            </div>
-
-            <!-- interactive input -->
-            <div class="term-line" id="term-input-container">
-                <span class="term-ps1">
-                    <span class="term-user-ps1">nischith</span><span class="term-at-ps1">@</span><span class="term-host-ps1">nmit-vlsi</span><span class="term-sep-ps1">:</span><span class="term-path-ps1">~</span><span class="term-dollar">$</span>
-                </span>
-                <input type="text" id="term-input" class="term-input-field" autocomplete="off" spellcheck="false" placeholder="type 'help' for commands..." />
-            </div>
-
-        </div>
-        </div>
-    </div>
+    <ul class="stats">
+      <li class="stat" data-reveal>
+        <b class="stat__n" data-count="75" data-suffix="+">0</b>
+        <span class="stat__l">Member team led across specialised sub-systems at Enigma E-Cell</span>
+      </li>
+      <li class="stat" data-reveal>
+        <b class="stat__n" data-count="1000" data-suffix="+">0</b>
+        <span class="stat__l">Attendees at Enfinity 2025, NMIT&rsquo;s flagship startup festival</span>
+      </li>
+      <li class="stat" data-reveal>
+        <b class="stat__n" data-count="6" data-suffix="+">0</b>
+        <span class="stat__l">Events run end-to-end — pitching, panels, networking</span>
+      </li>
+      <li class="stat" data-reveal>
+        <b class="stat__n" data-count="27">0</b>
+        <span class="stat__l">Teams competing across parallel tracks at Ideathon 7.0</span>
+      </li>
+      <li class="stat" data-reveal>
+        <b class="stat__n" data-count="3" data-suffix="×">0</b>
+        <span class="stat__l">National competition wins &amp; top placements</span>
+      </li>
+      <li class="stat" data-reveal>
+        <b class="stat__n" data-count="8.88" data-dec="2">0</b>
+        <span class="stat__l">CGPA — B.E. Electronics, VLSI Design &amp; Technology</span>
+      </li>
+    </ul>
+  </div>
 </section>
 
-<!-- ═══════════════════════════════════════════
-     CONNECT — GLITCH CTA
-═══════════════════════════════════════════ -->
-<section id="connect" class="connect-section">
-    <div class="connect-bg">
-        <div class="connect-blob"></div>
-    </div>
+<!-- ══ 03 · EXPERIENCE ══ -->
+<section class="exp" id="experience" data-field="quiet">
+  <div class="wrap">
+    <header class="shead" data-reveal>
+      <span class="mono idx">03 — Where I&rsquo;ve worked</span>
+      <h2 class="shead__t">Rooms I&rsquo;ve been<br />in the <em>middle</em> of.</h2>
+    </header>
 
-    <div class="connect-content">
-        <span class="connect-label">// INITIATE_CONTACT</span>
-        <h2 class="connect-title">
-            <span class="glitch-text" data-text="LET'S BUILD">LET'S BUILD</span>
-            <br/>
-            <span class="glitch-text" data-text="SOMETHING">SOMETHING</span>
-            <br/>
-            <span class="connect-accent glitch-text" data-text="INSANE.">INSANE.</span>
-        </h2>
-
-        <a href="mailto:nischithn642@gmail.com" class="connect-cta">
-            <span class="cta-text">SEND_EMAIL</span>
-            <span class="cta-glitch" data-text="SEND_EMAIL">SEND_EMAIL</span>
-        </a>
-
-        <div class="connect-socials">
-            <a href="https://www.linkedin.com/in/nischith-n" target="_blank" class="social-glitch" data-text="LINKEDIN">LINKEDIN</a>
-            <a href="https://github.com/nischithn642" target="_blank" class="social-glitch" data-text="GITHUB">GITHUB</a>
-            <a href="https://www.instagram.com/_nischith_n?igsh=MWpwcW9lZ25oZTY0eg%3D%3D&utm_source=qr" target="_blank" class="social-glitch" data-text="INSTAGRAM">INSTAGRAM</a>
-            <a href="tel:+917022437456" class="social-glitch" data-text="+91_70224_37456">+91_70224_37456</a>
+    <ol class="roles">
+      <li class="role" data-reveal>
+        <span class="role__yr mono">Jul 2026 — Present</span>
+        <div class="role__main">
+          <h3 class="role__t">Founder&rsquo;s Office Intern<span class="role__at">RevSpot.ai</span></h3>
+          <p class="role__d">The generalist seat. Reporting infrastructure, paid growth, creative production and product QA — whatever the week needs.</p>
+          <ul class="role__pts">
+            <li>Contributing to an automated daily reporting system consolidating campaign metrics across Meta, Zoho and internal sources — bot-qualified leads, intent-qualified leads, and pre-sales dialled and connected data — into one decision-ready view.</li>
+            <li>Launching, monitoring and optimising Meta Ads campaigns.</li>
+            <li>Building ad creatives with AI tooling (Higgsfield, Claude) to feed performance marketing.</li>
+            <li>Revamped the UI/UX of RevSpot&rsquo;s real-estate brand website for usability and visual consistency.</li>
+            <li>Ran testing and QA on conversational bots for accuracy and reliability.</li>
+          </ul>
         </div>
-    </div>
+      </li>
+
+      <li class="role" data-reveal>
+        <span class="role__yr mono">2025 — Present</span>
+        <div class="role__main">
+          <h3 class="role__t">Vice President<span class="role__at">Enigma E-Cell, NMIT</span></h3>
+          <p class="role__d">Running an organisation, not a club — 75+ people, specialised sub-systems, defined workflows, and a festival to ship every year.</p>
+          <ul class="role__pts">
+            <li>Led cross-functional entrepreneurial initiatives across a 75+ member team, coordinating operations and enabling data-driven decision making.</li>
+            <li>Headed <strong>Enfinity 2025</strong> — end-to-end operations across 6+ events drawing 1,000+ attendees from across Bangalore.</li>
+            <li>Hosted <strong>Ideathon 7.0</strong> — 100+ participants across 27 teams, parallel ideation and prototype tracks.</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="role" data-reveal>
+        <span class="role__yr mono">Jun 2025 — Mar 2026</span>
+        <div class="role__main">
+          <h3 class="role__t">Design Lead<span class="role__at">Vortex — VLSI Club, NMIT</span></h3>
+          <p class="role__d">Owned the club&rsquo;s visual language in Figma and Canva, translating dense technical initiatives into work a wider campus would actually stop for.</p>
+        </div>
+      </li>
+
+      <li class="role" data-reveal>
+        <span class="role__yr mono">Dec 2024 — Apr 2025</span>
+        <div class="role__main">
+          <h3 class="role__t">Design Team<span class="role__at">Team Arion, NMIT</span></h3>
+          <p class="role__d">End-to-end visual content — technical brochures through social — holding one consistent brand across every team communication.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
 </section>
 
-<!-- ═══════════════════════════════════════════
-     FOOTER — MINIMAL
-═══════════════════════════════════════════ -->
-<footer class="site-footer">
-    <div class="footer-line"></div>
-    <div class="footer-content">
-        <span class="footer-brand">[N.]</span>
-        <span class="footer-copy">© 2025 NISCHITH N. // ALL SYSTEMS OPERATIONAL</span>
-    </div>
-</footer>
+<!-- ══ 04 · WORK ══ -->
+<section class="work" id="work" data-field="quiet">
+  <div class="wrap">
+    <header class="shead" data-reveal>
+      <span class="mono idx">04 — Selected work</span>
+      <h2 class="shead__t">Six things I<br />actually <em>shipped</em>.</h2>
+    </header>
+  </div>
 
-<script src="script.js"></script>
+  <div class="stack">
+
+    <article class="card" style="--i:0" data-tilt>
+      <div class="card__side"><span class="mono card__no">01</span><span class="mono card__cat">Ops · Data</span></div>
+      <div class="card__body">
+        <h3 class="card__t">Automated daily reporting system</h3>
+        <p class="card__d">Campaign performance lived in three places — Meta, Zoho and internal sheets — so nobody could answer &ldquo;how did yesterday go?&rdquo; without an hour of stitching. I&rsquo;m helping build the pipeline that consolidates all of it into a single daily report: bot-qualified leads, intent-qualified leads, and pre-sales dialled and connected numbers, side by side, every morning.</p>
+        <ul class="chips"><li>Meta Ads</li><li>Zoho</li><li>Excel / Sheets</li><li>Reporting automation</li></ul>
+        <span class="card__org mono">RevSpot.ai — Founder&rsquo;s Office</span>
+      </div>
+    </article>
+
+    <article class="card" style="--i:1" data-tilt>
+      <div class="card__side"><span class="mono card__no">02</span><span class="mono card__cat">Growth</span></div>
+      <div class="card__body">
+        <h3 class="card__t">Paid growth &amp; the AI creative pipeline</h3>
+        <p class="card__d">Launching, monitoring and optimising Meta Ads campaigns — and feeding them from an AI-assisted creative pipeline built on Higgsfield and Claude, so creative volume stops being the bottleneck on testing velocity.</p>
+        <ul class="chips"><li>Meta Ads Manager</li><li>Higgsfield</li><li>Claude</li><li>Creative testing</li></ul>
+        <span class="card__org mono">RevSpot.ai — Founder&rsquo;s Office</span>
+      </div>
+    </article>
+
+    <article class="card" style="--i:2" data-tilt>
+      <div class="card__side"><span class="mono card__no">03</span><span class="mono card__cat">Product Design</span></div>
+      <div class="card__body">
+        <h3 class="card__t">HORI — commerce platform, end to end</h3>
+        <p class="card__d">A full client engagement in Figma: marketing home, category browse, product detail, a contact-and-payments flow, and the admin dashboard the team runs it from — add and edit products, manage carousels, read analytics. Designed as one system, not five screens.</p>
+        <ul class="chips"><li>Figma</li><li>UI systems</li><li>Dashboard UX</li><li>Client work</li></ul>
+        <a class="card__link" href="#design" data-magnetic><span>See the screens</span><i>↘</i></a>
+      </div>
+    </article>
+
+    <article class="card" style="--i:3" data-tilt>
+      <div class="card__side"><span class="mono card__no">04</span><span class="mono card__cat">Events · Ops</span></div>
+      <div class="card__body">
+        <h3 class="card__t">Enfinity 2025 &amp; Ideathon 7.0</h3>
+        <p class="card__d">NMIT&rsquo;s flagship startup festival, headed end to end — 6+ events, pitching competitions, panel discussions and networking, 1,000+ attendees from across Bangalore. Then Ideathon 7.0: 100+ participants, 27 teams, ideation and prototype tracks running in parallel on an ₹80K prize pool.</p>
+        <ul class="chips"><li>Operations</li><li>Sponsorship</li><li>Team workflows</li><li>Brand</li></ul>
+        <span class="card__org mono">Enigma E-Cell — Vice President</span>
+      </div>
+    </article>
+
+    <article class="card" style="--i:4" data-tilt>
+      <div class="card__side"><span class="mono card__no">05</span><span class="mono card__cat">Editorial Design</span></div>
+      <div class="card__body">
+        <h3 class="card__t">&ldquo;What YC is really funding now&rdquo;</h3>
+        <p class="card__d">Editorial design for a five-slide carousel on the shift in Y Combinator&rsquo;s portfolio — Spring 2025&rsquo;s 144 startups at roughly 46–47% AI, against Summer 2025&rsquo;s 169 at roughly 59–60%. The research and copy are not mine; the design is — the type system, the data slides, and the pacing that carries one idea across five frames.</p>
+        <ul class="chips"><li>Editorial design</li><li>Typography</li><li>Data slides</li></ul>
+        <a class="card__link" href="#design" data-magnetic><span>Read the carousel</span><i>↘</i></a>
+      </div>
+    </article>
+
+    <article class="card" style="--i:5" data-tilt>
+      <div class="card__side"><span class="mono card__no">06</span><span class="mono card__cat">Hardware</span></div>
+      <div class="card__body">
+        <h3 class="card__t">Silicon, for the rigour</h3>
+        <p class="card__d">My degree is VLSI, and it&rsquo;s where I learned to decompose a system before touching it — define the interfaces, then prove the thing works.</p>
+        <ul class="mini">
+          <li><b>Bitcoin mining accelerator</b><span>SHA-256d on FPGA, decomposed into 7 modules with defined interfaces; pipelined dual-SHA engine with parallel cores, validated through functional verification.</span><a href="Projects/bitcoin acceleraor.pdf" target="_blank" rel="noopener" class="ul mono">Report ↗</a></li>
+          <li><b>2-channel DMA controller</b><span>AHB-Lite interface with a UVM environment — RAL-based configuration and constrained-random tests, 100% scoreboard pass and 0 errors on 4-word bursts completing in 545&nbsp;ns.</span><a href="Projects/UVM (1).pdf" target="_blank" rel="noopener" class="ul mono">Report ↗</a></li>
+          <li><b>Rain-sensing windshield wiper</b><span>ESP32 and rain sensor across 4 operational states, with servo control logic validated to a 250&nbsp;ms response cycle at maximum load.</span><a href="Projects/embedded_system_project (1).pdf" target="_blank" rel="noopener" class="ul mono">Report ↗</a></li>
+        </ul>
+        <ul class="chips"><li>SystemVerilog</li><li>UVM</li><li>Verilog</li><li>FPGA</li><li>Embedded C</li></ul>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ══ 05 · DESIGN GALLERY ══ -->
+<section class="gal" id="design" data-field="quiet">
+  <div class="gal__pin" id="gal-pin">
+    <div class="gal__inner">
+      <div class="wrap gal__head">
+        <div>
+          <span class="mono idx" data-reveal>05 — Design</span>
+          <h2 class="shead__t" data-reveal>Things I made<br />people <em>look</em> at.</h2>
+        </div>
+        <span class="mono gal__hint" data-reveal>Drag / scroll →</span>
+      </div>
+
+      <div class="gal__viewport" id="gal-viewport">
+        <div class="gal__track" id="gal-track">
+
+          <figure class="tile tile--wide" data-view>
+            <img src="assets/work/hoti-01.webp" alt="HORI e-commerce homepage design with hero product module and navigation" loading="lazy" decoding="async" width="1700" height="1099" />
+            <figcaption><b>HORI — Homepage</b><span>Client product design · Figma</span></figcaption>
+          </figure>
+          <figure class="tile tile--wide" data-view>
+            <img src="assets/work/hoti-02.webp" alt="HORI category browse page with a ten-item product grid" loading="lazy" decoding="async" width="1700" height="1104" />
+            <figcaption><b>HORI — Category browse</b><span>Product grid system</span></figcaption>
+          </figure>
+          <figure class="tile tile--wide" data-view>
+            <img src="assets/work/hoti-03.webp" alt="HORI product detail page with image gallery and information panel" loading="lazy" decoding="async" width="1700" height="1099" />
+            <figcaption><b>HORI — Product detail</b><span>Gallery and purchase flow</span></figcaption>
+          </figure>
+          <figure class="tile tile--wide" data-view>
+            <img src="assets/work/hoti-04.webp" alt="HORI contact page with enquiry form and payment details" loading="lazy" decoding="async" width="1700" height="1099" />
+            <figcaption><b>HORI — Contact &amp; payments</b><span>Enquiry and UPI details</span></figcaption>
+          </figure>
+          <figure class="tile tile--wide" data-view>
+            <img src="assets/work/hoti-05.webp" alt="HORI admin dashboard for adding and editing products, with analytics controls" loading="lazy" decoding="async" width="1700" height="1104" />
+            <figcaption><b>HORI — Admin dashboard</b><span>Product CRUD, carousel, analytics</span></figcaption>
+          </figure>
+
+          <figure class="tile" data-view>
+            <img src="assets/work/yc-01.webp" alt="Carousel slide reading: what YC is really funding now" loading="lazy" decoding="async" width="1080" height="1080" />
+            <figcaption><b>YC carousel — 01</b><span>Editorial design</span></figcaption>
+          </figure>
+          <figure class="tile" data-view>
+            <img src="assets/work/yc-02.webp" alt="Carousel slide on why Y Combinator matters, citing 5,000+ startups funded" loading="lazy" decoding="async" width="1080" height="1080" />
+            <figcaption><b>YC carousel — 02</b><span>Why it matters</span></figcaption>
+          </figure>
+          <figure class="tile" data-view>
+            <img src="assets/work/yc-03.webp" alt="Carousel slide comparing AI share of Spring and Summer 2025 YC batches" loading="lazy" decoding="async" width="1080" height="1080" />
+            <figcaption><b>YC carousel — 03</b><span>The data</span></figcaption>
+          </figure>
+          <figure class="tile" data-view>
+            <img src="assets/work/yc-05.webp" alt="Carousel slide asking which startups will struggle to raise money tomorrow" loading="lazy" decoding="async" width="1080" height="1080" />
+            <figcaption><b>YC carousel — 05</b><span>The close</span></figcaption>
+          </figure>
+
+          <figure class="tile" data-view>
+            <img src="assets/work/ideathon-post.webp" alt="Ideathon 7.0 UNCAGE poster advertising an 80,000 rupee prize pool" loading="lazy" decoding="async" width="1080" height="1350" />
+            <figcaption><b>Ideathon 7.0 — UNCAGE</b><span>Enigma E-Cell · Key art</span></figcaption>
+          </figure>
+          <figure class="tile tile--tall" data-view>
+            <img src="assets/work/enigma-ideathon-banner.webp" alt="Full-length vertical Ideathon event banner artwork" loading="lazy" decoding="async" width="1800" height="10499" />
+            <figcaption><b>Ideathon — Long banner</b><span>Full-length event artwork</span></figcaption>
+          </figure>
+          <figure class="tile" data-view>
+            <img src="assets/work/anaadyanta.webp" alt="Anaadyanta 25 proshow poster announcing the headline artist" loading="lazy" decoding="async" width="1080" height="1080" />
+            <figcaption><b>Anaadyanta &rsquo;25 — Proshow</b><span>Artist announcement</span></figcaption>
+          </figure>
+          <figure class="tile" data-view>
+            <img src="assets/work/post-01.webp" alt="Anaadyanta Solo Dance Eastern event poster" loading="lazy" decoding="async" width="1080" height="1080" />
+            <figcaption><b>Anaadyanta &rsquo;25 — Solo Dance</b><span>Event series system</span></figcaption>
+          </figure>
+          <figure class="tile" data-view>
+            <img src="assets/work/post-03.webp" alt="Anaadyanta Choreonite Eastern event poster" loading="lazy" decoding="async" width="1080" height="1080" />
+            <figcaption><b>Anaadyanta &rsquo;25 — Choreonite</b><span>Same grid, new subject</span></figcaption>
+          </figure>
+          <figure class="tile" data-view>
+            <img src="assets/work/frame-93.webp" alt="Team Arion Tech Tuesday poster explaining vehicle suspension" loading="lazy" decoding="async" width="1080" height="1350" />
+            <figcaption><b>Tech Tuesday — Arion</b><span>Technical explainer series</span></figcaption>
+          </figure>
+          <figure class="tile" data-view>
+            <img src="assets/work/vortex-logo.webp" alt="Vortex VLSI club logo, a green circuit-trace chip mark" loading="lazy" decoding="async" width="1000" height="1000" />
+            <figcaption><b>Vortex — Identity</b><span>VLSI club mark</span></figcaption>
+          </figure>
+          <figure class="tile" data-view>
+            <img src="assets/work/goat.webp" alt="Enigma E-Cell hoodie merchandise design, front and back" loading="lazy" decoding="async" width="643" height="360" />
+            <figcaption><b>Enigma — Merch</b><span>Team apparel</span></figcaption>
+          </figure>
+
+        </div>
+      </div>
+
+      <div class="gal__bar" aria-hidden="true"><i id="gal-bar"></i></div>
+    </div>
+  </div>
+
+  <div class="wrap decks">
+    <span class="mono idx" data-reveal>Also — decks</span>
+    <ul class="decks__list">
+      <li data-reveal><a href="design portfolio/event ppts/What is Innovation.pdf" target="_blank" rel="noopener" data-magnetic><span>What is Innovation</span><i>↗</i></a></li>
+      <li data-reveal><a href="design portfolio/event ppts/Invaso-Futureprenuers.pdf.pdf" target="_blank" rel="noopener" data-magnetic><span>Invaso — Futurepreneurs</span><i>↗</i></a></li>
+      <li data-reveal><a href="design portfolio/event ppts/FARM SETU (1).pdf" target="_blank" rel="noopener" data-magnetic><span>Farm Setu</span><i>↗</i></a></li>
+      <li data-reveal><a href="design portfolio/event ppts/iith ppt.pdf" target="_blank" rel="noopener" data-magnetic><span>IIT Hyderabad — Emerge</span><i>↗</i></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══ 06 · TOOLKIT ══ -->
+<section class="toolkit" id="toolkit" data-field="quiet">
+  <div class="wrap">
+    <header class="shead" data-reveal>
+      <span class="mono idx">06 — Toolkit</span>
+      <h2 class="shead__t">What I reach<br />for <em>first</em>.</h2>
+    </header>
+
+    <div class="tools">
+      <div class="tool" data-reveal>
+        <h3 class="tool__t"><span class="mono">A</span>Operate</h3>
+        <ul><li>Excel &amp; Google Sheets</li><li>Meta Ads Manager</li><li>Zoho</li><li>Reporting automation</li><li>QA &amp; test plans</li><li>PowerPoint / Word</li></ul>
+      </div>
+      <div class="tool" data-reveal>
+        <h3 class="tool__t"><span class="mono">B</span>Design</h3>
+        <ul><li>Figma</li><li>Adobe Illustrator</li><li>Canva</li><li>Higgsfield</li><li>Claude</li><li>Brand systems</li></ul>
+      </div>
+      <div class="tool" data-reveal>
+        <h3 class="tool__t"><span class="mono">C</span>Build</h3>
+        <ul><li>Python</li><li>C / C++</li><li>HTML &amp; CSS</li><li>SystemVerilog · UVM</li><li>Verilog · Embedded C</li><li>Cadence · Vivado · Solidworks</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 07 · RECOGNITION ══ -->
+<section class="rec" id="recognition" data-field="quiet">
+  <div class="wrap">
+    <header class="shead" data-reveal>
+      <span class="mono idx">07 — Recognition</span>
+      <h2 class="shead__t">Rooms where it<br /><em>counted</em>.</h2>
+    </header>
+
+    <ul class="awards">
+      <li class="award" data-reveal><span class="mono award__y">2026</span><b>Winner — Stock Trading Competition</b><span class="award__o">Tech Solstice &rsquo;26, MIT Bangalore</span></li>
+      <li class="award" data-reveal><span class="mono award__y">2025</span><b>Boardroom Winners — Emerge 25</b><span class="award__o">IIT Hyderabad</span></li>
+      <li class="award" data-reveal><span class="mono award__y">2024</span><b>Top 20 Teams</b><span class="award__o">Startup Mahakumbh 2024</span></li>
+      <li class="award" data-reveal><span class="mono award__y">Cert</span><b>Economic Growth &amp; Development — top 5%</b><span class="award__o">NPTEL</span></li>
+      <li class="award" data-reveal><span class="mono award__y">Cert</span><b>FPGA Certificate</b><span class="award__o">Tor Vergata University</span></li>
+      <li class="award" data-reveal><span class="mono award__y">2025</span><b>Discovering Entrepreneurship</b><span class="award__o">Cisco Networking Academy</span></li>
+      <li class="award" data-reveal><span class="mono award__y">Cert</span><b>Industry 4.0 &amp; 3D Printing</b><span class="award__o">NPTEL</span></li>
+    </ul>
+
+    <div class="edu" data-reveal>
+      <span class="mono idx">Education</span>
+      <ul>
+        <li><b>Nitte Meenakshi Institute of Technology</b><span>B.E. Electronics — VLSI Design &amp; Technology · CGPA 8.88</span><i class="mono">2023 — 2027</i></li>
+        <li><b>Base PU College</b><span>Class XII — PCMC · 94.75%</span><i class="mono">2021 — 2023</i></li>
+        <li><b>Sindhi High School</b><span>Class X — CBSE · 91.20%</span><i class="mono">2021</i></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 08 · CONTACT ══ -->
+<section class="contact" id="contact" data-field="dense">
+  <div class="wrap">
+    <span class="mono idx" data-reveal>08 — Contact</span>
+    <h2 class="contact__t" data-lines>
+      <span class="ln"><span>Let&rsquo;s build</span></span>
+      <span class="ln"><span>something <em>worth</em></span></span>
+      <span class="ln"><span>reporting on.</span></span>
+    </h2>
+
+    <a href="mailto:nischithn642@gmail.com" class="contact__mail" data-magnetic data-reveal>
+      <span>nischithn642@gmail.com</span><i>↗</i>
+    </a>
+
+    <ul class="contact__links">
+      <li data-reveal><a href="https://www.linkedin.com/in/nischith-n" target="_blank" rel="noopener" data-magnetic><span>LinkedIn</span><i>↗</i></a></li>
+      <li data-reveal><a href="https://github.com/nischithn642" target="_blank" rel="noopener" data-magnetic><span>GitHub</span><i>↗</i></a></li>
+      <li data-reveal><a href="https://www.instagram.com/_nischith_n" target="_blank" rel="noopener" data-magnetic><span>Instagram</span><i>↗</i></a></li>
+      <li data-reveal><a href="tel:+917022437456" data-magnetic><span>+91 70224 37456</span><i>↗</i></a></li>
+      <li data-reveal><a href="Nischith-N-Resume.pdf" target="_blank" rel="noopener" data-magnetic><span>Resume (PDF)</span><i>↓</i></a></li>
+    </ul>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <span class="mono">Bengaluru, Karnataka — IN</span>
+      <span class="mono">© <span id="yr">2026</span> Nischith N</span>
+      <span class="mono foot__time" id="clock">--:--:-- IST</span>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<script src="script.js" defer></script>
 </body>
 </html>
