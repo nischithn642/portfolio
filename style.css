@@ -263,3 +263,10 @@ html.tiny .count2{display:none}html.tiny .bar3{justify-content:flex-end}html.tin
 .journey .home.past :is(h1,.pad a,.pad i,.shy),.journey .home.past h1::before,.journey .home.past h1::after,.journey .beat:not(.on) *{animation-play-state:paused}.journey .beat:not(.on) :is(.shy,.join path){animation:none}
 @media (max-width:767px){.walker.go path:first-child,.walker.go path+path{animation:none}}
 @media (min-width:768px){.journey .jobs ul{height:100%}.jobs li{min-height:0}}
+/* Education: small marks, and what I studied at NMIT inside the chip */
+.duo .sheet{--m:clamp(2.6rem,4.6vw,4.4rem);height:min(44svh,400px)}.duo .sheet .n{font-size:var(--m)}.ring{width:calc(var(--m)*4.7);height:calc(var(--m)*2.1);left:50%;top:50%;translate:-50% -50%}
+.e3 .fit{display:block;text-align:left}.e3 .die{width:min(1120px,100%);margin:auto;box-sizing:border-box;grid-template-columns:1fr 1.15fr;gap:clamp(32px,5vw,84px);padding:clamp(36px,4.4vw,64px);justify-items:start;align-items:center}
+.e3 .die p{display:block;font-size:1.06rem;line-height:1.5}.uni{display:grid;gap:12px;justify-items:start}.uni img{width:190px;margin-bottom:10px}.e3 .die .cg{margin-top:8px}.cg b{color:#ffd22e;font-size:1.7rem;margin-left:6px}
+.learn{list-style:none;margin:0;padding:0;display:grid;gap:clamp(20px,3svh,32px)}.learn h4{margin:0 0 6px;font-size:clamp(1.3rem,1.9vw,1.750rem);line-height:1.15;color:#ffd22e}
+@media (max-width:767px){.duo .sheet{height:28svh}.e3 .die{grid-template-columns:1fr;gap:20px;padding:22px 20px;width:calc(100% - 24px)}.uni{gap:6px}.uni img{width:120px;margin-bottom:4px}.e3 .die p{font-size:.95rem;line-height:1.4}.e3 .die h3{font-size:1.6rem}.cg b{font-size:1.3rem}.e3 .die .cg{margin-top:2px}.learn{gap:12px}.learn h4{font-size:1.12rem;margin-bottom:2px}}
+.duo .graph .n{left:23%;top:12%}@media (min-width:1100px){.e3 .die p{font-size:1.18rem}}
