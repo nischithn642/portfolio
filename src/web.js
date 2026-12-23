@@ -2,7 +2,7 @@
 // Everything near the hit shakes. Only `translate` and `rotate` are used, so the scroll scenes keep their own transforms.
 import { $$, reduced } from '../shared/src/ui.js';
 import { shoot, web } from './play.js';
-const GRAB = '.slap,.tell,.jobs li,.sum,.rev li,.sheet,.die,.hash,.logo,.screen,.pic,.pick,.btn,.panel,.over,.sites li a,.dialbox,.join,.half h3,.half>b,.cups li>div,.patches li,.facts li,.wipe .fit,.ways a,.act button,.act a,.duo .txt,.team .txt,.guess .verdict,.beat h3,.home h1';
+const GRAB = '.slap,.tell,.fix li,.msr,.steps tr,.kits>li,.early li,.jobs li,.sum,.rev li,.sheet,.die,.hash,.logo,.screen,.pic,.pick,.btn,.panel,.over,.sites li a,.dialbox,.join,.half h3,.half>b,.cups li>div,.patches li,.facts li,.wipe .fit,.ways a,.act button,.act a,.duo .txt,.team .txt,.guess .verdict,.beat h3,.home h1';
 const SKIP = 'input,label,dialog,[popover],.nav,.arena,.ringed,.hop,.pad,.shy,.home .opts';
 const NS = 'http://www.w3.org/2000/svg', clamp = (v, m) => Math.max(-m, Math.min(m, v));
 
