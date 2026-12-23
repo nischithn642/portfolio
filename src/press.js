@@ -1,5 +1,5 @@
 // The opening picture: a tunnel of ink rings printed in three colours that never quite line up.
-// It redraws twelve times a second on purpose, so it moves like drawn animation and costs very little.
+// It redraws thirty times a second, and only while it can be seen.
 const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FS = `precision highp float;uniform vec2 R,F;uniform float T,G,S,E;uniform vec3 C[4];
 float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
@@ -24,8 +24,8 @@ export function press(canvas, focus, still) {
   g.useProgram(pr); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(pr, 0, 'p'); const loc = g.getAttribLocation(pr, 'p'); g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
   const U = Object.fromEntries(['R', 'F', 'T', 'G', 'S', 'E', 'C'].map((k) => [k, g.getUniformLocation(pr, k)])), hits = new Float32Array(12).fill(-9); let t = 4, kick = 0, next = 6.5, f, dpr = 1, timer = 0, h = 0, lx = 0, ly = 0, z = 0;
   const draw = () => { g.uniform2f(U.R, canvas.width, canvas.height); g.uniform2f(U.F, (f.x + lx) * dpr, canvas.height - (f.y + ly) * dpr); g.uniform1f(U.S, f.s * dpr * (1 + z * 1.6)); g.uniform1f(U.E, (f.edge - z * f.w * 1.4) * dpr); g.uniform1f(U.T, t); g.uniform1f(U.G, kick); g.uniform3fv(U.C, hits); g.drawArrays(g.TRIANGLES, 0, 3); };
-  const fit = () => { f = focus(); dpr = Math.min(1.5, devicePixelRatio || 1); canvas.width = f.w * dpr; canvas.height = f.h * dpr; g.viewport(0, 0, canvas.width, canvas.height); draw(); }; fit(); new ResizeObserver(fit).observe(canvas.parentElement);
-  const tick = () => { t += 1 / 12; kick = Math.max(0, kick - 0.17); if (t > next) { kick = 0.75; next = t + 5 + Math.random() * 4; } draw(); };
-  if (!still) new IntersectionObserver(([e]) => { clearInterval(timer); if (e.isIntersecting) timer = setInterval(tick, 1000 / 12); }).observe(canvas);
+  const fit = () => { f = focus(); dpr = Math.min(innerWidth < 768 ? 1.25 : 1.5, devicePixelRatio || 1); canvas.width = f.w * dpr; canvas.height = f.h * dpr; g.viewport(0, 0, canvas.width, canvas.height); draw(); }; fit(); new ResizeObserver(fit).observe(canvas.parentElement);
+  let last = 0; const tick = (now) => { timer = requestAnimationFrame(tick); const dt = (now - last) / 1000; if (dt < 0.03) return; last = now; const d = Math.min(dt, 0.1); t += d; kick = Math.max(0, kick - d * 2); if (t > next) { kick = 0.75; next = t + 5 + Math.random() * 4; } draw(); };
+  if (!still) new IntersectionObserver(([e]) => { cancelAnimationFrame(timer); if (e.isIntersecting) timer = requestAnimationFrame(tick); }).observe(canvas);
   return { zoom: (p) => { z = p; if (p < 1) draw(); }, hit: (x, y) => { if (still) return; hits.set([x * dpr, canvas.height - y * dpr, t], h * 3); h = (h + 1) % 4; kick = 1; }, look: (x, y) => { lx = x * f.s * 0.07; ly = y * f.s * 0.07; } };
 }
