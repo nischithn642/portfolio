@@ -3,17 +3,18 @@ import { createSnd } from '../shared/src/snd.js';
 import { rings } from './ring.js';
 import { secrets } from './secrets.js';
 import { play, shoot } from './play.js';
+import { webs } from './web.js';
 import { press } from './press.js';
 import { journey } from './journey.js';
 
 ui(); const spin = rings(), trip = journey(spin);
 const home = $('.dive'), pad = $('.pad'), snd = createSnd($('#snd')), small = innerWidth < 768, web = () => { snd.rush(0.25, 0.25, 2600); snd.note(900, 0.08, 'sine', 0.05); };
 play(snd); secrets(snd);
-document.addEventListener('click', (e) => { if (e.target.closest('a,button,input,canvas,dialog,[popover],.home,.arena,.ringed,.nav,.pick') || String(getSelection())) return; shoot(e.pageX, e.pageY, innerWidth * (0.2 + Math.random() * 0.6)); web(); });
+const net = webs(web);
 
 // Opening
 const art = press($('#gl'), () => { const r = home.getBoundingClientRect(), p = pad.getBoundingClientRect(); return { w: r.width, h: r.height, x: p.left - r.left + p.width / 2, y: p.top - r.top + p.height * 0.5, s: Math.max(p.width, p.height) * (small ? 0.62 : 0.56), edge: small ? -9999 : p.left - r.left - 30 }; }, reduced); if (!art) home.classList.add('flat'); else trip.onZoom?.((p) => art.zoom(p));
-const fire = (x, y) => { const r = home.getBoundingClientRect(); shoot(x + scrollX, y + scrollY, r.left + r.width * (0.3 + Math.random() * 0.5)); art?.hit(x - r.left, y - r.top); web(); };
+const fire = (x, y) => { const r = home.getBoundingClientRect(); shoot(x + scrollX, y + scrollY, r.left + r.width * (0.3 + Math.random() * 0.5)); art?.hit(x - r.left, y - r.top); if (scrollY < 4) net.shake(x, y, [...$$('.pad a'), $('.home h1')]); web(); };
 home.addEventListener('pointermove', (e) => { const r = home.getBoundingClientRect(); art?.look((e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5); });
 home.addEventListener('click', (e) => {
   const a = e.target.closest('.pad a'); if (a) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); const r = a.getBoundingClientRect(); fire(e.detail ? e.clientX : r.left + r.width / 2, e.detail ? e.clientY : r.top + r.height / 2); a.classList.add('hit'); setTimeout(() => { a.classList.remove('hit'); if (a.hash === '#resume') $('#res').click(); else trip.go(a.hash.slice(1)); }, reduced ? 0 : 330); return; }

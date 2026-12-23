@@ -38,12 +38,40 @@ function dma(snd) {
 
 // Rain on glass. The wiper speeds up by itself as the rain gets heavier
 function wiper() {
-  const box = $('.wipe .in'); if (!box) return; const el = $('canvas', box), input = $('input', box), say = $('.say2', box), D = [], s = canvas(el); let ph = 0, due = 0;
+  const box = $('.wipe .in'); if (!box) return; const card = $('.fit', box), el = $('canvas', box), input = $('input', box), say = $('.say2', box), D = [], cv = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+  // out: the road outside. small: the same picture blurred by water. wet: how much water is on the glass. film: the blur, only where it is wet
+  const out = cv(1, 1), small = cv(1, 1), wet = cv(1, 1), film = cv(1, 1), og = out.getContext('2d'), sg = small.getContext('2d'), wg = wet.getContext('2d'), fg = film.getContext('2d'), Q = 3; let ph = 0, due = 0, mist = 0, tick = 1, t = 0, low = 0;
+  const s = canvas(el, () => { const { w, h } = s; out.width = Math.ceil(w); out.height = Math.ceil(h); small.width = Math.ceil(w / 22); small.height = Math.ceil(h / 22); wet.width = film.width = Math.ceil(w / Q); wet.height = film.height = Math.ceil(h / Q); wg.fillStyle = '#ffffffb0'; wg.fillRect(0, 0, wet.width, wet.height); D.length = 0; low = card.offsetTop + card.offsetHeight; tick = 1; });
+  // One drop of water: dark at the top, bright at the bottom, like a lens that turns the light upside down
+  const bead = cv(48, 48), b2 = bead.getContext('2d'); let gr = b2.createLinearGradient(0, 4, 0, 44); gr.addColorStop(0, '#0c0a1cd0'); gr.addColorStop(0.5, '#5b7fc466'); gr.addColorStop(1, '#dcecffe6'); b2.fillStyle = gr; b2.beginPath(); b2.ellipse(24, 24, 18, 21, 0, 0, TAU); b2.fill(); b2.strokeStyle = '#0c0a1c80'; b2.lineWidth = 2; b2.stroke(); b2.fillStyle = '#ffffff'; b2.beginPath(); b2.ellipse(17, 14, 4, 5, 0.5, 0, TAU); b2.fill();
+  const glow = (c) => { const k = cv(64, 64), q = k.getContext('2d'), r = q.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, '#fff'); r.addColorStop(0.16, c); r.addColorStop(0.3, c + '66'); r.addColorStop(1, c + '00'); q.fillStyle = r; q.fillRect(0, 0, 64, 64); return k; }, G = { y: glow('#ffd22e'), b: glow('#1ccbe0'), p: glow('#ff3d81'), w: glow('#f6f5f2') };
+  const lamp = (k, x, y, r) => og.drawImage(G[k], x - r, y - r, r * 2, r * 2);
+  // The road is redrawn twelve times a second, like the opening picture
+  function road(w, h, vx, vy) {
+    let q = og.createLinearGradient(0, 0, 0, vy); q.addColorStop(0, '#0c0a1c'); q.addColorStop(0.7, '#17164a'); q.addColorStop(1, '#8a1c5e'); og.fillStyle = q; og.fillRect(0, 0, w, vy + 1); og.fillStyle = '#120f2b'; og.fillRect(0, vy, w, h - vy); og.fillStyle = '#221f48'; og.beginPath(); og.moveTo(vx - 3, vy); og.lineTo(vx + 3, vy); og.lineTo(vx + w * 0.75, h); og.lineTo(vx - w * 0.75, h); og.fill();
+    const D2 = h - vy, W = Math.max(w * 0.62, 420); og.fillStyle = '#ffd22e'; for (let i = 0; i < 7; i++) { const z = (i / 7 + t * 0.16) % 1, a = z ** 3, b = Math.min(1.2, (z + 0.06) ** 3), y = vy + a * D2, y2 = vy + b * D2; og.beginPath(); og.moveTo(vx - 9 * a, y); og.lineTo(vx + 9 * a, y); og.lineTo(vx + 9 * b, y2); og.lineTo(vx - 9 * b, y2); og.fill(); }
+    for (let i = 0; i < 8; i++) { const a = ((i / 8 + t * 0.16) % 1) ** 3; for (const e of [-1, 1]) { const x = vx + e * (6 + a * W * 1.25), y = vy - a * h * 0.62; og.strokeStyle = '#0c0a1c'; og.lineWidth = 1 + a * 9; og.beginPath(); og.moveTo(x, vy + a * D2 * 0.8); og.lineTo(x, y); og.stroke(); lamp(e < 0 ? 'y' : 'b', x, y, 7 + a * 150); } }
+    for (let i = 0; i < 3; i++) { const a = ((i / 3 + t * 0.09) % 1) ** 3, x = vx + 8 + a * W * 0.75, y = vy + 4 + a * D2 * 0.62, k = 3 + a * 80; lamp('w', x - k, y, 6 + a * 95); lamp('w', x + k, y, 6 + a * 95); }
+    for (const [a, o] of [[0.1, 0], [0.028, 2]]) { const n = a * (1 + Math.sin(t * 0.7 + o) * 0.12), x = vx - n * W * 0.95, y = vy + n * D2 * 0.85, k = 4 + n * 190; lamp('p', x - k, y, 9 + n * 230); lamp('p', x + k, y, 9 + n * 230); }
+    sg.drawImage(out, 0, 0, small.width, small.height);
+  }
   const tell = () => { const r = +input.value; say.textContent = r < 8 ? 'Dry. The wiper rests.' : r < 45 ? 'Light rain. Slow wipes.' : r < 78 ? 'Steady rain. Faster wipes.' : 'Heavy rain. Full speed.'; }; input.addEventListener('input', tell); tell();
-  const kick = loop(box, (dt) => { const { g, w, h } = s, r = input.value / 100, px = w * (w > 767 ? 0.64 : 0.5), py = h + 12, R = Math.min(h * 0.96, w * 0.62), was = ph; if (r >= 0.08 || Math.abs(Math.sin(ph / 2)) > 0.03) ph += dt * (1.2 + r * 6.5); const A = (p) => -Math.PI + 0.22 + (1 - Math.cos(p)) / 2 * (Math.PI - 0.44), a = A(ph), b = A(was);
-    due += dt * r * 190 * Math.max(1, (w * h) / 260000); while (due > 1) { due--; D.push([rnd(w), rnd(h), rnd(5.5, 1.6)]); } if (D.length > 1100) D.splice(0, D.length - 1100);
-    g.clearRect(0, 0, w, h); g.fillStyle = '#a8c8ff'; g.globalAlpha = 0.75; g.beginPath(); for (let i = D.length; i--;) { const d = D[i], q = Math.atan2(d[1] - py, d[0] - px), f = Math.hypot(d[0] - px, d[1] - py); if (f < R && f > R * 0.16 && (q - a) * (q - b) <= 0.0009) { D[i] = D[D.length - 1]; D.pop(); continue; } d[1] += d[2] * dt * 5; g.moveTo(d[0] + d[2], d[1]); g.ellipse(d[0], d[1], d[2] * 0.86, d[2] * 1.15, 0, 0, TAU); } g.fill(); g.globalAlpha = 1;
-    g.lineCap = 'round'; g.strokeStyle = '#f1f1ef'; g.lineWidth = 6; g.beginPath(); g.moveTo(px, py); g.lineTo(px + Math.cos(a) * R * 0.6, py + Math.sin(a) * R * 0.6); g.stroke(); g.lineWidth = 13; g.beginPath(); g.moveTo(px + Math.cos(a) * R * 0.2, py + Math.sin(a) * R * 0.2); g.lineTo(px + Math.cos(a) * R, py + Math.sin(a) * R); g.stroke(); }); input.addEventListener('change', kick);
+  const kick = loop(box, (dt) => {
+    const { g, w, h } = s; if (w < 2) return; const r = input.value / 100, wide = w > 767, px = w * (wide ? 0.64 : 0.5), py = h + 12, R = wide ? Math.min(h * 0.96, w * 0.62) : Math.min(h - low - 14, w * 0.98), was = ph; t += dt; tick += dt; if (tick > 1 / 12) { tick = 0; road(w, h, px, wide ? h * 0.5 : low + (h - low) * 0.42); }
+    if (r >= 0.08 || Math.abs(Math.sin(ph / 2)) > 0.03) ph += dt * (1.2 + r * 6.5); const A = (p) => -Math.PI + 0.12 + (1 - Math.cos(p)) / 2 * (Math.PI - 0.24), a = A(ph), b = A(was), lo = Math.min(a, b), hi = Math.max(a, b);
+    // Water builds up on the glass, or slowly dries when the rain stops
+    mist += dt * (r >= 0.08 ? 0.2 + r * 1.1 : -0.12); if (Math.abs(mist) > 0.03) { wg.globalCompositeOperation = mist > 0 ? 'source-over' : 'destination-out'; wg.fillStyle = `rgba(255,255,255,${Math.abs(mist)})`; wg.fillRect(0, 0, wet.width, wet.height); mist = 0; }
+    wg.globalCompositeOperation = 'destination-out'; wg.fillStyle = wg.strokeStyle = '#000'; wg.lineCap = 'round';
+    due += dt * r * 130 * Math.max(1, Math.min(3.4, (w * h) / 260000)); while (due > 1) { due--; const z = Math.random(); D.push([rnd(w), rnd(h), z < 0.1 ? rnd(11, 7) : rnd(5.5, 1.8), 0, 0]); } const most = wide ? 620 : 300; if (D.length > most) D.splice(0, D.length - most);
+    for (let i = D.length; i--;) { const d = D[i], q = Math.atan2(d[1] - py, d[0] - px), f = Math.hypot(d[0] - px, d[1] - py); if (f < R && f > R * 0.16 && q > lo - 0.03 && q < hi + 0.03) { D[i] = D[D.length - 1]; D.pop(); continue; } d[3] += dt; if (d[2] > 6.5) { d[4] = Math.min(340, d[4] + dt * 240 * Math.random()); const y = d[1]; d[1] += d[4] * dt; d[0] += Math.sin(d[1] * 0.05) * d[4] * dt * 0.12; if (d[1] > h + 20) { D[i] = D[D.length - 1]; D.pop(); continue; } wg.lineWidth = d[2] * 1.3 / Q; wg.beginPath(); wg.moveTo(d[0] / Q, y / Q); wg.lineTo(d[0] / Q, d[1] / Q); wg.stroke(); } }
+    // The blade clears everything between where it was and where it is
+    if (hi > lo) { wg.beginPath(); wg.arc(px / Q, py / Q, R / Q, lo - 0.02, hi + 0.02); wg.arc(px / Q, py / Q, R * 0.18 / Q, hi + 0.02, lo - 0.02, true); wg.fill(); }
+    fg.globalCompositeOperation = 'copy'; fg.imageSmoothingQuality = 'high'; fg.drawImage(small, 0, 0, film.width, film.height); fg.globalCompositeOperation = 'source-over'; fg.fillStyle = '#a8c8ff40'; fg.fillRect(0, 0, film.width, film.height); fg.globalCompositeOperation = 'destination-in'; fg.drawImage(wet, 0, 0);
+    g.imageSmoothingQuality = 'high'; g.drawImage(out, 0, 0, w, h); g.drawImage(film, 0, 0, w, h); for (const d of D) { const k = d[2] * Math.min(1, 0.4 + d[3] * 8), l = 1 + Math.min(0.9, d[4] / 260); g.drawImage(bead, d[0] - k * 1.2, d[1] - k * 1.2 * l, k * 2.4, k * 2.4 * l); }
+    const P = (a, k) => [px + Math.cos(a) * R * k, py + Math.sin(a) * R * k], bar = (c, m, i, o, a) => { g.strokeStyle = c; g.lineWidth = m; g.beginPath(); g.moveTo(...P(a, i)); g.lineTo(...P(a, o)); g.stroke(); }; g.lineCap = 'round';
+    // A line of pushed water runs in front of the blade
+    if (r >= 0.08) bar('#dcecff70', 9, 0.2, 0.99, a + Math.sign(a - b) * 0.022); bar('#0c0a1c', 11, 0, 0.62, a); bar('#0c0a1c', 17, 0.19, 1, a); bar('#f1f1ef', 5, 0, 0.6, a); bar('#f1f1ef', 9, 0.2, 0.99, a);
+  }); input.addEventListener('change', kick);
 }
 
 // Guess which ad had the higher click rate
